@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rule-collection
+  
+  # H2数据库配置
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  
+  # JPA配置
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  
+  # H2控制台
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# 日志配置
+logging:
+  level:
+    com.rulecollection: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+
+# 规则引擎配置
+rule-engine:
+  default-group: "default"
+  enable-caching: true
+  cache-size: 1000
+  cache-ttl: 3600
